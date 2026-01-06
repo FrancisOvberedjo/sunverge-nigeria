@@ -4,54 +4,55 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 const logos = [
-  '/trustedby/google-ar21.svg',
-  '/trustedby/facebook-ar21.svg',
-  '/trustedby/coderwall-ar21.svg',
-  '/trustedby/instacart-ar21.svg',
-  '/trustedby/internetsociety-ar21.svg',
-  '/trustedby/metabase-ar21.svg',
-  '/trustedby/microsoft-ar21.svg',
+  '/trustedby/img1.svg',
+  '/trustedby/img2.svg',
+  '/trustedby/img3.svg', // Fixed typo from 1mg3 to img3
+  '/trustedby/img4.svg',
+  '/trustedby/img5.svg',
+  '/trustedby/img7.svg',
+  '/trustedby/img11.svg',
 ];
 
 const TrustedBy = () => {
   return (
-    <section className="bg-white my-10" >
-      <div className="text-center ">
-        <div className="text-sm mb-5 text-gray-700">
-          Trusted by leading brands.
+    <section className="bg-white py-16 border-y border-slate-50">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Modern Label with Lines */}
+        <div className="flex items-center gap-4 mb-12">
+          <div className="h-[1px] flex-1 bg-slate-100" />
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400 whitespace-nowrap">
+            Powering Excellence with Global Partners
+          </span>
+          <div className="h-[1px] flex-1 bg-slate-100" />
         </div>
-        <motion.div
-          className="max-w-[80%] mx-auto grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-7 gap-2 md:gap-7  items-center"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          {logos.map((logo, index) => {
-            // Hide logos 5, 6, and 7 on small screens
-            const isHiddenOnSmall = index > 3;
-            const hiddenClasses = isHiddenOnSmall ? 'hidden lg:flex' : 'flex';
 
-            return (
-              <motion.div
-                key={index}
-                whileHover={{ scale: 1.05 }}
-                className={`${hiddenClasses} justify-center items-center`}
-              >
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-8 md:gap-12 items-center"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, staggerChildren: 0.1 }}
+        >
+          {logos.map((logo, index) => (
+            <motion.div
+              key={index}
+              whileHover={{ y: -5 }}
+              className="flex justify-center items-center group"
+            >
+              <div className="relative w-32 h-12 grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 ease-out">
                 <Image
                   src={logo}
-                  alt={`Logo ${index + 1}`}
-                  width={140}
-                  height={80}
-                  className="filter grayscale hover:grayscale-0 transition duration-300"
+                  alt={`Partner Logo ${index + 1}`}
+                  fill
+                  className="object-contain"
                 />
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.div>
+          ))}
         </motion.div>
-        </div>
+      </div>
     </section>
-  )
-}
+  );
+};
 
-export default TrustedBy
+export default TrustedBy;
